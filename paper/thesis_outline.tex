@@ -1,0 +1,66 @@
+\documentclass[12pt,journal,compsoc]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Synthetic Silence: Mapping Information Voids and Research Gaps in Generative AI Systems using Transformer-based Topic Modeling and Generative Learning Frameworks}
+
+\author{MSc Data Science Thesis Submission\\
+\textit{Department of Computer Science and Data Science, University of Research}}
+
+\maketitle
+
+\begin{abstract}
+As the volume of literature surrounding Generative Artificial Intelligence (GenAI) expands exponentially, identifying under-explored research directions (knowledge gaps) becomes increasingly difficult for researchers. In this work, we formally define and evaluate the concept of ``Synthetic Silence''---conceptual sub-spaces within scientific literature characterized by low publication density, citation isolation, and reconstruction anomalies in topic-space representation. We propose the InfoVoid-GAN and Silence-SAE frameworks to model literature density and automatically map these information voids. In addition, an automated closed-loop verification agent queries real-time databases to prune false positives and confirm true research opportunities. Across our comparative study of topic models, our framework demonstrates significant improvements in detecting and validating gaps in generative learning literature, offering a reproducible, data-driven approach to research gap identification.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Generative AI, Knowledge Gaps, Topic Modeling, Sparse Autoencoders, InfoVoid-GAN, Research Reproducibility.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Generative AI (GenAI) literature is growing at an unprecedented rate, creating a dense volume of publications that can mask critical structural voids or knowledge gaps. Identifying these gaps is crucial for guiding funding, directing researchers, and preventing redundant study. Current methodologies for review rely heavily on manual synthesis or simplistic keyword frequency counts, which fail to capture deep topological connections and semantic missingness.
+
+We address this limitation by proposing \textbf{Synthetic Silence}, a novel generative learning and topological framework that models scientific literature as a semantic space, detects under-explored regions using Sparse Autoencoders (SAEs), and validates them using real-world academic indexing APIs.
+
+\section{Methodology}
+Our framework consists of four primary components:
+\begin{enumerate}
+    \item \textbf{Harvester & Ingestion Layer:} Multi-source academic ingestion parsing JSON and XML schemas from OpenAlex, CrossRef, and arXiv.
+    \item \textbf{Text Preprocessing & Network Analysis:} Tokenization, keyword filtering, and construction of Citation, Co-authorship, and Topic graphs.
+    \item \textbf{Topic Discovery & Coherence Comparators:} Running BERTopic, NMF, and LDA algorithms to extract thematic boundaries.
+    \item \textbf{Silence-SAE & InfoVoid-GAN Detection:} We map topic concepts to the latent space $Z$ and define the Gap Score:
+    \begin{equation}
+        \text{Gap}(T) = \alpha \cdot (1 - \text{Density}(T)) + \beta \cdot \text{Isolation}(T) + \gamma \cdot \mathcal{L}_{\text{SAE}}(T)
+    \end{equation}
+    where $\mathcal{L}_{\text{SAE}}$ is the reconstruction mean squared error of the Top-K Sparse Autoencoder:
+    \begin{equation}
+        \mathcal{L}_{\text{SAE}}(T) = || x - \text{Decoder}(\text{TopK}(\text{ReLU}(\text{Encoder}(x)))) ||_2^2
+    \end{equation}
+\end{enumerate}
+
+\section{Experimental Evaluation}
+We run the framework on paper metadata harvested from 2018 to the present. Embeddings are evaluated across MiniLM, BGE, and SciBERT backbones using Silhouette, Davies-Bouldin, and Calinski-Harabasz metrics. Discovered topic structures are evaluated via UMass Coherence, Diversity, and Normalized Pointwise Mutual Information (NPMI). 
+
+\section{Statistical Significance}
+To scientifically validate model improvements, we perform:
+\begin{itemize}
+    \item Paired t-tests and Wilcoxon signed-rank tests to evaluate differences in coherence scores.
+    \item One-way ANOVA to evaluate variance in reconstruction error across different domain clusters.
+    \item Cohen's d to estimate the effect size of density discrepancies.
+\end{itemize}
+
+\section{Discussion & Threats to Validity}
+We analyze potential constraints including API query limits, language biases, and temporal variations in publication velocity. The verified gaps serve as direct guidance for future research directions.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

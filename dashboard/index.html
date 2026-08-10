@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthetic Silence V2 | Hallucination Intelligence</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="glass-panel sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-cube logo-icon"></i>
+                <h2>Synthetic Silence <span class="badge">V2</span></h2>
+            </div>
+            <nav>
+                <a href="#" class="active"><i class="fa-solid fa-chart-network"></i> Live Analysis</a>
+                <a href="#"><i class="fa-solid fa-history"></i> History</a>
+                <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+            <div class="metrics-card glass-card">
+                <h4>System Status</h4>
+                <div class="metric"><span class="dot green"></span> SAE Topology Engine: Online</div>
+                <div class="metric"><span class="dot green"></span> Evidence Harvester: Online</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Explainable Hallucination Intelligence</h1>
+                <p>Detect topological knowledge voids and mathematical hallucinations in LLM outputs.</p>
+            </header>
+
+            <section class="analysis-section">
+                <div class="glass-panel input-panel">
+                    <h3><i class="fa-solid fa-robot"></i> New Analysis</h3>
+                    <form id="analyze-form">
+                        <div class="input-group">
+                            <label for="prompt">User Prompt</label>
+                            <textarea id="prompt" rows="2" placeholder="e.g. Tell me about the first computer programmer..." required></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label for="response">LLM Response</label>
+                            <textarea id="response" rows="4" placeholder="Paste the LLM's raw response here..." required></textarea>
+                        </div>
+                        <button type="submit" id="analyze-btn" class="btn-primary">
+                            <span>Analyze Hallucinations</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="loading-overlay" id="loading-overlay" style="display: none;">
+                    <div class="spinner"></div>
+                    <p id="loading-text">Extracting atomic claims...</p>
+                </div>
+
+                <div class="results-panel" id="results-panel" style="display: none;">
+                    <!-- Results will be injected here via JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Template for rendering claims -->
+    <template id="claim-template">
+        <div class="glass-card claim-card">
+            <div class="claim-header">
+                <span class="claim-type badge-type">Factual</span>
+                <p class="claim-text">The text of the claim goes here.</p>
+            </div>
+            <div class="claim-body">
+                <div class="evidence-section">
+                    <h5><i class="fa-solid fa-book-open"></i> Retrieved Evidence</h5>
+                    <div class="evidence-list"></div>
+                </div>
+                <div class="void-section">
+                    <!-- Void alerts injected here -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>

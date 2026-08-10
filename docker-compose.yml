@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  synthetic-silence:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: synthetic-silence:latest
+    container_name: infovoid-gan
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - CUDA_VISIBLE_DEVICES=0
+      - WANDB_API_KEY=${WANDB_API_KEY}
+    volumes:
+      - ./checkpoints:/workspace/checkpoints
+      - ./benchmarks:/workspace/benchmarks
+      - ./experiments:/workspace/experiments
+      - ./logs:/workspace/logs
+    ports:
+      - "6006:6006"  # TensorBoard
+      - "8888:8888"  # Jupyter
+    command: >
+      python -m src.training.trainer --config configs/base.yaml
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  tensorboard:
+    image: tensorflow/tensorflow:latest
+    container_name: ss-tensorboard
+    volumes:
+      - ./logs:/logs
+    ports:
+      - "6007:6006"
+    command: tensorboard --logdir=/logs --host=0.0.0.0
+
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ss-jupyter
+    runtime: nvidia
+    ports:
+      - "8889:8888"
+    volumes:
+      - ./:/workspace
+      - ./checkpoints:/workspace/checkpoints
+    command: >
+      jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+      --NotebookApp.token='' --NotebookApp.password=''
+
+  postgres:
+    image: postgres:15
+    container_name: ss-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: research_user
+      POSTGRES_PASSWORD: research_password
+      POSTGRES_DB: synthetic_silence_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.13.0
+    container_name: ss-mlflow
+    restart: always
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres
+    environment:
+      - BACKEND_STORE_URI=postgresql://research_user:research_password@postgres:5432/synthetic_silence_db
+    volumes:
+      - ./mlruns:/mlflow
+    command: mlflow server --backend-store-uri postgresql://research_user:research_password@postgres:5432/synthetic_silence_db --default-artifact-root /mlflow --host 0.0.0.0
+
+volumes:
+  postgres_data:
