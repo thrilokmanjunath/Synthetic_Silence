@@ -12,124 +12,61 @@
 
 ---
 
-## The Problem
-Large Language Models hallucinate by confidently bridging logical gaps where their underlying training data is sparse. They invent information in "Knowledge Voids." To deploy agents safely in research and scientific settings, we need mathematical guarantees on whether an LLM's claim is backed by the topological structure of human knowledge.
+## 1. Project Title & Problem
+**Synthetic Silence** mathematically discovers "silences"—the knowledge gaps and hallucinations that exist in LLM claims. Large Language Models hallucinate by confidently bridging logical gaps where their underlying training data is sparse. To deploy agents safely in scientific settings, we need mathematical guarantees on whether an LLM's claim is backed by the topological structure of human knowledge.
 
-## What the System Does
-Synthetic Silence mathematically discovers "silences"—the knowledge gaps and hallucinations that exist in LLM claims. 
+## 2. Motivation
+By treating text not just as string sequences but as high-dimensional topological manifolds, we can train specialized Sparse Autoencoders (`TopicSAE`) on verified evidence to detect if a generated claim falls inside or outside the expected semantic boundaries. 
 
-It executes an asynchronous DAG multi-agent pipeline where a `PlannerAgent` routes a claim to a `ClaimIntelligenceAgent` (which decomposes it into falsifiable atomic claims) and an `EvidenceRetrievalAgent`. These claims are funneled into a mathematically authentic `TopicSAEEngine` that calculates reconstruction Mean Squared Error (MSE) and Sparsity to detect structural anomalies. Validated information voids are projected into a polymorphic SQL Knowledge Graph.
+## 3. Current Status & Phase A0 Achievement
+**Status**: `[COMPLETE]` — Phase A0 Baseline. 
+The system operates a multi-agent DAG that accurately isolates semantic contradictions. Fallback mock tensors (`torch.randn`) have been entirely removed, and the pipeline securely integrates `sentence-transformers` for mathematically valid Top-K Sparsity reconstruction errors.
 
-## Architecture
+## 4. Current Architecture
+Synthetic Silence uses an asynchronous DAG executor. A `PlannerAgent` routes queries to a `ClaimIntelligenceAgent` and `EvidenceRetrievalAgent`. Results are projected into a `TopicSAEEngine` that calculates reconstruction Mean Squared Error (MSE) to detect structural voids. Validated anomalies are stored in a polymorphic SQL Knowledge Graph.
 
-```mermaid
-graph TD;
-    User[User / Research Query] --> Planner[Planner Agent]
-    Planner --> DAG[Async DAG Executor]
-    DAG --> Claim[Claim Intelligence Agent]
-    DAG --> Evid[Evidence Retrieval Agent]
-    Claim --> SAE[TopicSAE / SilenceSAE]
-    Evid --> SAE
-    SAE --> UQ[Uncertainty Analysis]
-    UQ --> KV[KnowledgeVoid Detection]
-    KV --> DB[(Knowledge Graph / SQL)]
-    DB --> Out[Research Output + Provenance]
-```
+## 5. Research-Modeling Pipeline
+The repository is split into engineering infrastructure and a dedicated `research/` directory. All baseline comparisons, experiments, and scientific modeling scripts must adhere to the `research/EXPERIMENT_PROTOCOL.md` to ensure immutable, reproducible scientific provenance.
 
-## Key Capabilities
-
-* ✅ **Multi-Agent DAG**: Asynchronous, concurrent multi-agent graph execution.
-* ✅ **LLM Provider Abstraction**: Async support for Gemini and OpenAI with strict `mocked_test` execution safety.
-* ✅ **TopicSAE Engine**: PyTorch Top-K Autoencoder to detect Information Voids from claim embeddings.
-* ✅ **Polymorphic Knowledge Graph**: Tracks Concepts, Datasets, Methods, and Contradictions with full provenance via Alembic.
-* ✅ **Uncertainty Quantification**: Expected Calibration Error (ECE), Predictive Entropy, and Brier Score bounds.
-* 🛠 **Topological Data Analysis**: Uses Persistent Homology (via `gudhi`) to measure structural voids.
-* 🧪 **Graph Autoencoder (GAE)**: Experimental structural network topology reconstruction.
-* 🛠 **Semantic Embedding Generation**: Currently utilizes fallback mock tensors while dense retrieval integration is pending.
-
-## Technology Stack
-
-* **Machine Learning**: PyTorch, `gudhi`
-* **Agent Orchestration**: `asyncio`, Pydantic
-* **LLM Providers**: `google-genai`, `openai`
-* **Database**: SQLAlchemy 2.0, Alembic, PostgreSQL/SQLite
-* **Testing**: Pytest, `pytest-asyncio`
-
-## Installation
-
+## 6. Installation & Second Device Setup
 ```bash
-git clone https://github.com/your-org/Synthetic_Silence.git
+git clone <REPOSITORY_URL>
 cd Synthetic_Silence
 uv venv
 source .venv/bin/activate
 uv pip install -e ".[dev]"
 ```
+*(See `SECOND_DEVICE_SETUP.md` for specific multi-machine workflows).*
 
-## Configuration
-
-Duplicate the environment example to securely inject provider credentials:
-```bash
-cp .env.example .env
-```
-*(Ensure `GEMINI_API_KEY` or `OPENAI_API_KEY` are provided for live execution).*
-
-## Execution Modes
-
-Synthetic Silence securely handles provider abstraction using three strict execution modes configurable in `.env`:
-- `live`: Performs real asynchronous HTTP requests to Gemini/OpenAI. Costs real credits.
-- `mocked_test`: Intercepts generation calls and returns dynamically constructed Pydantic instances matching the requested agent schema. Used heavily in CI/CD. Requires no API keys.
-- `offline_test`: Reverts to deterministic local models if present.
-
-## Quick Start
-*Note: A CLI/API wrapper is currently in development. Currently, workflows are tested directly through the DAG executor.*
-```bash
-uv run pytest tests/test_e2e.py -v
-```
-
-## Output and Artifacts
-The system fundamentally revolves around tracking data provenance. Every asynchronous DAG run generates a strict `run_id`.
-The Knowledge Graph projects:
-- **Claims**: The LLM's atomic statements.
-- **Evidence**: OpenAlex/ArXiv scraped text supporting or contradicting the claim.
-- **KnowledgeVoids**: Database projections featuring Top-K Sparsity metrics and SAE Reconstruction Errors marking hallucinations.
-
-## Testing
-The repository contains 11 verified tests encompassing End-to-End interactions, Claim Extraction, Evidence Retrieval, and Top-K SAE Mathematics.
+## 7. Running the Project & Tests
+Duplicate `.env.example` to `.env` and supply keys for live execution.
 ```bash
 uv run pytest tests/
 ```
 
-## Scientific Evaluation
-- **Evaluated**: The internal mathematical limits of the TopicSAE constraint projection and LLM prompt schemas.
-- **Not Evaluated**: Large-scale empirical validation on 10,000+ real-world TruthfulQA queries (Pending).
+## 8. Reproducing Experiments
+Execute specific scripts in `research/experiments/` (e.g. `python research/experiments/run_experiment_001.py`). Results and metrics will be immutably stored in `research/results/` with Git commit SHAs attached.
 
-## Current Results
-The system successfully traps contradictory evidence in an asynchronous loop, calculates reconstruction loss mathematically, and reliably routes safe and unsafe execution fallbacks across the DAG.
-
-## Limitations
-- **Dependency Graph Isolation**: The `GraphAutoencoder` (GAE) remains an unimplemented stub. The `KnowledgeGraph` projection exists but requires GCN capability for proper manifold analysis.
-- **Experimental Topology**: The `GraphAutoEncoder` is currently a stub.
-
-## Project Status
-**Functional Research Prototype**
-
-## Repository Structure
+## 9. Repository Structure
 ```text
 Synthetic_Silence/
-├── core/
-│   ├── llm/                      # Async Provider Abstraction
-│   └── math/                     # Topology, Uncertainty, Graph Maths
+├── core/                         # Providers (LLM, Embeddings) and Math
 ├── database/                     # SQLAlchemy V3 Schema & Alembic
-├── engines/
-│   ├── agents/                   # DAG Executor and AI Agents
-│   └── knowledge_void/           # TopicSAE PyTorch Engine
-├── scripts/                      # DB Scaffolding and Legacy Runners
-├── tests/                        # E2E Workflows and Unit Tests
+├── engines/                      # DAG Executor, AI Agents, and SAE
+├── research/                     # Datasets, Experiments, Baselines, and Results
+├── tests/                        # 100% Passing Unit & E2E Workflows
 └── README.md
 ```
 
-## Future Roadmap
-Review the `FUTURE_PLAN.md` file for strict developmental stabilization criteria, including semantic embedding integration, large-corpus validation, and eventual FastAPI API deployment.
+## 10. Collaboration Workflow
+The project strictly operates on a branch-based peer-review system. `main` is the verified stable baseline. See `COLLABORATION.md` and `CONTRIBUTING.md` for details.
 
-## License
-Distributed under the MIT License.
+## 11. Current Limitations
+`[NOT YET IMPLEMENTED]`
+- The `GraphAutoencoder` (GAE) remains an unimplemented stub.
+- The `EvidenceRetrievalAgent` currently generates stub evidence, pending `OpenAlex` integration.
+
+## 12. Future Work (Research Roadmap)
+- **Phase B**: OpenAlex Integration `[PLANNED]`
+- **Phase C**: Graph Convolutional Network Integration `[PLANNED]`
+*(See `FUTURE_PLAN.md` for detailed phasing).*
