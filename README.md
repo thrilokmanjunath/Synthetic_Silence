@@ -30,7 +30,7 @@ The repository is split into engineering infrastructure and a dedicated `researc
 
 ## 6. Installation & Second Device Setup
 ```bash
-git clone <REPOSITORY_URL>
+git clone https://github.com/thrilokmanjunath/Synthetic_Silence.git
 cd Synthetic_Silence
 uv venv
 source .venv/bin/activate

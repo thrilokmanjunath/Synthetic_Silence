@@ -11,7 +11,7 @@ Ensure you have the following installed on your machine:
 ## 2. Clone the Repository
 Open your terminal and clone the GitHub repository:
 ```bash
-git clone <REPOSITORY_URL>
+git clone https://github.com/thrilokmanjunath/Synthetic_Silence.git
 cd Synthetic_Silence
 ```
 
