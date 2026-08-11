@@ -17,7 +17,7 @@ It successfully executes an end-to-end multi-agent pipeline where a `PlannerAgen
 - Alembic Database Migrations.
 
 **What does not yet work?**
-- Semantic Embedding Generation is currently mocked in `TopicSAEAgent` (`torch.randn(384)`) due to the absence of an integrated dense retriever (e.g. `SentenceTransformers`).
+- The pipeline executes mathematically valid `all-MiniLM-L6-v2` dense embeddings, feeding properly dimensioned data into the `TopicSAE` engine to isolate voids.
 - The `GraphAutoEncoder` (GAE) in `core/math/graph.py` is an experimental stub and currently non-functional.
 - True large-scale scientific validation over a massive OpenAlex dataset.
 
@@ -121,7 +121,7 @@ graph TD;
 
 ## 8. Remaining Limitations
 
-- **High:** The pipeline simulates embedding models using `torch.randn()`. A true dense retriever (e.g. `HuggingFace / SentenceTransformers`) must be bolted onto the `TopicSAEAgent` to make the graph mathematically sound.
+- **Resolved:** A true dense retriever (e.g. `HuggingFace / SentenceTransformers`) is now bolted onto the `TopicSAEAgent` to make the graph mathematically sound.
 - **High:** Graph Autoencoder topology math is missing.
 - **Medium:** V1 pipeline files (e.g., `scripts/legacy_v1_pipeline.py`) are still in the repo. They are deprecated but add cognitive load.
 

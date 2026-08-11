@@ -107,7 +107,7 @@ uv run pytest tests/
 The system successfully traps contradictory evidence in an asynchronous loop, calculates reconstruction loss mathematically, and reliably routes safe and unsafe execution fallbacks across the DAG.
 
 ## Limitations
-- **High Dependency Risk**: The graph projection relies on mock `torch.randn()` tensors representing semantic similarity. Native `SentenceTransformers` integration is required before this tool can be used scientifically.
+- **Dependency Graph Isolation**: The `GraphAutoencoder` (GAE) remains an unimplemented stub. The `KnowledgeGraph` projection exists but requires GCN capability for proper manifold analysis.
 - **Experimental Topology**: The `GraphAutoEncoder` is currently a stub.
 
 ## Project Status

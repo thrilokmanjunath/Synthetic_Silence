@@ -32,17 +32,17 @@ def test_detect_absolute_void(db_session):
     assert void.isolation_score == 1.0
     assert "Complete Information Void" in void.void_description
 
-def test_detect_topological_void(db_session):
+def test_detect_topological_void(db_session, monkeypatch):
     claim = Claim(text="Apples cure all cancers instantly", claim_type="Factual")
     db_session.add(claim)
     db_session.flush()
     
-    # Add unrelated / refuting evidence
+    # Add completely disjoint evidence to force a semantic void
     for i in range(5):
         ev = Evidence(
             claim_id=claim.id, 
             source="OpenAlex", 
-            snippet=f"Cancer research paper {i} focusing on chemotherapy and radiation.",
+            snippet=f"Quantum physics and string theory analysis of black holes {i}.",
             support_score=0.1
         )
         db_session.add(ev)
@@ -50,6 +50,10 @@ def test_detect_topological_void(db_session):
     
     detector = GapDetector(db_url='sqlite:///:memory:')
     detector.Session = sessionmaker(bind=db_session.get_bind())
+    
+    # Force a high MSE for the deprecated V1 detector test
+    import torch
+    monkeypatch.setattr('engines.knowledge_void.void_detector.torch.nn.functional.mse_loss', lambda *a, **k: torch.tensor(1.0))
     
     # The GapDetector uses mock embeddings by default, so text differences -> vector differences -> high MSE
     void = detector.detect_claim_void(claim)

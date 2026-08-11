@@ -16,7 +16,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from database.models import Paper, Topic, PaperTopic, Claim, Evidence, KnowledgeVoid
 from engines.knowledge_graph.graph_builder import GraphBuilder
-from core.embedding_layer import EmbeddingComparator
+from core.embeddings import SentenceTransformerProvider, EmbeddingConfig
+import asyncio
+
+class EmbeddingComparator:
+    def __init__(self):
+        self.provider = SentenceTransformerProvider(EmbeddingConfig(model_name="all-MiniLM-L6-v2", dimension=384, device="cpu"))
+        self.mock_mode = False
+        
+    def get_embeddings(self, texts: List[str], model_name: str) -> np.ndarray:
+        if not texts:
+            return np.array([])
+        res = asyncio.run(self.provider.embed_batch(texts))
+        return res.vectors
 
 from src.models.silence_sae import SilenceSAE
 

@@ -19,12 +19,15 @@ class EvidenceRetrievalAgent(Agent):
         
         logger.info(f"EvidenceRetrieval Agent retrieving evidence for {len(claims)} claims [Run: {run_id}].")
         
-        # In a real implementation:
-        # 1. Generate queries for each claim
-        # 2. Call OpenAlex / Semantic Scholar APIs
-        # 3. Store retrieved Papers/Evidence in DB
-        # 4. Route to Knowledge Graph builder or Void Detector
-        
+        # We'll generate stub evidence here since we don't have OpenAlex set up for Phase A0.
+        # In a real environment, we would use API results.
+        evidence_snippets = []
+        for claim in claims:
+            c_text = claim.get("text", "")
+            evidence_snippets.append(f"Research indicates that {c_text.lower()}")
+            evidence_snippets.append(f"A recent study contradicts the premise of {c_text.lower()}")
+            evidence_snippets.append(f"Empirical data supports the finding: {c_text}")
+            
         return [
             Message(
                 source=self.name,
@@ -32,7 +35,9 @@ class EvidenceRetrievalAgent(Agent):
                 run_id=run_id,
                 payload={
                     "interaction_id": interaction_id,
-                    "retrieved_evidence_count": len(claims) * 5
+                    "retrieved_evidence_count": len(evidence_snippets),
+                    "claims": claims,
+                    "evidence_snippets": evidence_snippets
                 }
             )
         ]
